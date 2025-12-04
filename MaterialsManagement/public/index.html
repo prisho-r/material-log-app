@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Material Log</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    form { margin-bottom: 20px; }
+    input, select { margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Material In/Out Log</h1>
+  log
+    <input type="text" name="materialName" placeholder="Material Name" required>
+    <input type="number" name="quantity" placeholder="Quantity" required>
+    <select name="type">
+      <option value="IN">IN</option>
+      <option value="OUT">OUT</option>
+    </select>
+    <button type="submit">Log</button>
+  </form>
+  <h2>Logs</h2>
+  <ul id="logList"></ul>
+
+  <script>
+    async function fetchLogs() {
+      const res = await fetch('/logs');
+      const logs = await res.json();
+      const list = document.getElementById('logList');
+      list.innerHTML = '';
+      logs.forEach(log => {
+        const li = document.createElement('li');
+        li.textContent = `${log.timestamp} - ${log.materialName} (${log.quantity}) [${log.type}]`;
+        list.appendChild(li);
+      });
+    }
+    fetchLogs();
+    setInterval(fetchLogs, 5000);
+  </script>
+</body>
+</html>
